@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSSED — Cabinet Sahélien de Suivi-Évaluation et Data</title>
+<meta name="description" content="CSSED — Cabinet spécialisé en suivi-évaluation, gestion de données et conseil stratégique en Mauritanie et au Sahel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#0d4d3a;--green-dark:#082e23;--green-light:#14775a;--gold:#c9a962;--gold-light:#ddc68a;--cream:#f5f0e6;--cream-dark:#e8dfcf;--white:#fff;--text-dark:#1a1a1a;--text-mid:#4a4a4a;--font-display:'Playfair Display',Georgia,serif;--font-body:'Source Sans 3',sans-serif;--font-arabic:'Noto Kufi Arabic',sans-serif;--logo-url:url('https://bxhcafbyjgfbbzfqpumj.supabase.co/storage/v1/object/public/assets/logo-cssed')}
+html{scroll-behavior:smooth}
+html[dir="rtl"] body{font-family:var(--font-arabic),sans-serif}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4{font-family:var(--font-arabic),sans-serif}
+body{font-family:var(--font-body);color:var(--text-dark);background:var(--cream);overflow-x:hidden;line-height:1.7}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.anim-fade{opacity:0;animation:fadeUp .8s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+.pattern-bg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.04;pointer-events:none;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%),repeating-linear-gradient(-45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:40px 40px}
+.loading-screen{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:var(--green-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .5s}
+.loading-screen.hide{opacity:0;pointer-events:none}
+.loading-logo{width:80px;height:80px;border-radius:16px;overflow:hidden}
+.loading-logo img{width:100%;height:100%;object-fit:contain}
+.loading-spinner{width:32px;height:32px;border:3px solid rgba(201,169,98,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+.loading-text{color:var(--cream-dark);font-size:14px;letter-spacing:1px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,77,58,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,169,98,.2);transition:all .3s ease}
+nav.scrolled{background:rgba(8,46,35,.98);box-shadow:0 4px 30px rgba(0,0,0,.15)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1200px;margin:0 auto}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+.nav-logo-icon{width:42px;height:42px;border-radius:8px;overflow:hidden}
+.nav-logo-icon img{width:100%;height:100%;object-fit:contain}
+.nav-logo-text{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:1px;color:var(--cream)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--cream-dark);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.lang-switcher{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:6px;padding:3px}
+.lang-btn{background:none;border:none;color:var(--cream-dark);padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;border-radius:4px;transition:all .3s;text-transform:uppercase;letter-spacing:.5px;font-family:var(--font-body)}
+.lang-btn.active{background:var(--gold);color:var(--green-dark)}
+.lang-btn:hover:not(.active){background:rgba(255,255,255,.1)}
+.nav-cta{background:var(--gold);color:var(--green-dark);padding:8px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px;transition:all .3s;border:2px solid var(--gold)}
+.nav-cta:hover{background:transparent;color:var(--gold)}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--cream)}
+@media(max-width:900px){.menu-toggle{display:block}.nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,46,35,.98);padding:20px;gap:16px;border-top:1px solid rgba(201,169,98,.2)}.nav-links.open{display:flex}}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:linear-gradient(160deg,var(--green-dark) 0%,var(--green) 40%,var(--green-light) 100%);overflow:hidden;padding-top:70px}
+.hero .pattern-bg{opacity:.06}
+.hero-glow{position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(201,169,98,.15) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-glow-2{position:absolute;bottom:-30%;left:-15%;width:500px;height:500px;background:radial-gradient(circle,rgba(201,169,98,.08) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:60px 24px;max-width:1200px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,169,98,.15);border:1px solid rgba(201,169,98,.3);border-radius:30px;padding:8px 20px;margin-bottom:28px;color:var(--gold-light);font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.hero-badge-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s ease infinite}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);color:var(--cream);line-height:1.15;font-weight:700;max-width:700px;margin-bottom:24px}
+html[dir="rtl"] .hero h1{font-family:var(--font-arabic)}
+.hero h1 .gold{color:var(--gold)}
+.hero-sub{color:rgba(245,240,230,.8);font-size:18px;line-height:1.8;max-width:540px;margin-bottom:40px;font-weight:300}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--green-dark);padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;transition:all .3s;border:2px solid var(--gold)}
+.btn-primary:hover{background:transparent;color:var(--gold)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cream);padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;transition:all .3s;border:2px solid rgba(245,240,230,.3)}
+.btn-secondary:hover{border-color:var(--cream)}
+.hero-stats{display:flex;gap:48px;margin-top:60px;padding-top:40px;border-top:1px solid rgba(201,169,98,.15)}
+.hero-stat-num{font-family:var(--font-display);font-size:36px;color:var(--gold);font-weight:700}
+.hero-stat-label{color:rgba(245,240,230,.6);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+@media(max-width:600px){.hero-stats{gap:24px;flex-wrap:wrap}}
+section{padding:100px 0;position:relative}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-label{display:inline-block;color:var(--gold);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:3px;margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--green-dark);line-height:1.25;margin-bottom:20px}
+html[dir="rtl"] .section-title{font-family:var(--font-arabic)}
+.section-desc{color:var(--text-mid);font-size:17px;line-height:1.8;max-width:600px;margin-bottom:50px}
+.services{background:var(--cream)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.service-card{background:var(--white);border-radius:16px;padding:40px 32px;position:relative;overflow:hidden;border:1px solid rgba(13,77,58,.06);transition:all .4s ease}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(13,77,58,.08);border-color:rgba(201,169,98,.3)}
+.service-icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green-light));display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:var(--gold)}
+.service-card h3{font-family:var(--font-display);font-size:20px;color:var(--green-dark);margin-bottom:12px}
+html[dir="rtl"] .service-card h3{font-family:var(--font-arabic)}
+.service-card p{color:var(--text-mid);font-size:15px;line-height:1.7}
+.service-card-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--green-light));transform:scaleX(0);transition:transform .4s ease;transform-origin:left}
+html[dir="rtl"] .service-card-line{transform-origin:right}
+.service-card:hover .service-card-line{transform:scaleX(1)}
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about-visual{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--green-dark),var(--green));padding:50px 40px;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end}
+.about-visual .pattern-bg{opacity:.08}
+.about-visual-text{position:relative;z-index:2;font-family:var(--font-display);font-size:28px;color:var(--cream);line-height:1.4;font-weight:600}
+html[dir="rtl"] .about-visual-text{font-family:var(--font-arabic)}
+.about-visual-accent{position:absolute;top:30px;right:30px;width:80px;height:80px;border:3px solid var(--gold);border-radius:50%;opacity:.3}
+.about-values{display:flex;flex-direction:column;gap:24px;margin-top:36px}
+.about-value{display:flex;gap:16px;align-items:flex-start}
+.about-value-icon{width:40px;height:40px;min-width:40px;border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.about-value h4{font-size:16px;color:var(--green-dark);margin-bottom:4px}
+.about-value p{color:var(--text-mid);font-size:14px}
+.projects{background:var(--green-dark);color:var(--cream);position:relative;overflow:hidden}
+.projects .pattern-bg{opacity:.05}
+.projects .section-label{color:var(--gold)}
+.projects .section-title{color:var(--cream)}
+.projects .section-desc{color:rgba(245,240,230,.7)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.project-card{background:rgba(255,255,255,.05);border:1px solid rgba(201,169,98,.12);border-radius:16px;padding:36px 28px;transition:all .4s ease}
+.project-card:hover{background:rgba(255,255,255,.08);border-color:rgba(201,169,98,.3);transform:translateY(-3px)}
+.project-card-tag{display:inline-block;background:rgba(201,169,98,.15);color:var(--gold-light);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.project-card h3{font-family:var(--font-display);font-size:20px;color:var(--cream);margin-bottom:10px}
+html[dir="rtl"] .project-card h3{font-family:var(--font-arabic)}
+.project-card p{color:rgba(245,240,230,.65);font-size:14px;line-height:1.7}
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+.contact-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+.contact-icon{width:48px;height:48px;min-width:48px;border-radius:12px;background:var(--white);border:1px solid rgba(13,77,58,.08);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.contact-item h4{color:var(--green-dark);font-size:16px;margin-bottom:4px}
+.contact-item p{color:var(--text-mid);font-size:14px}
+.contact-item a{color:var(--green);text-decoration:none}
+.contact-item a:hover{color:var(--gold)}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.contact-form input,.contact-form textarea{width:100%;padding:14px 18px;border-radius:10px;border:1px solid rgba(13,77,58,.12);background:var(--white);font-family:var(--font-body);font-size:15px;color:var(--text-dark);transition:border-color .3s;outline:none}
+html[dir="rtl"] .contact-form input,html[dir="rtl"] .contact-form textarea{font-family:var(--font-arabic)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form button{align-self:flex-start;background:var(--green);color:var(--cream);padding:14px 36px;border:2px solid var(--green);border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;transition:all .3s;font-family:var(--font-body)}
+html[dir="rtl"] .contact-form button{align-self:flex-end;font-family:var(--font-arabic)}
+.contact-form button:hover{background:transparent;color:var(--green)}
+.cf-banner{display:none;padding:16px 20px;border-radius:10px;font-size:14px;font-weight:500;line-height:1.5;margin-top:4px}
+.cf-banner.success{display:block;background:#eaf7f1;border:1px solid #2d9e6b;color:#1a6645}
+.cf-banner.error{display:block;background:#fdf2f2;border:1px solid #e05252;color:#8b1a1a}
+.cf-banner-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.btn-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(245,240,230,.3);border-top-color:var(--cream);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+footer{background:var(--green-dark);color:rgba(245,240,230,.6);padding:50px 0 30px;border-top:3px solid var(--gold)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo-icon{width:36px;height:36px;border-radius:6px;overflow:hidden}
+.footer-logo-icon img{width:100%;height:100%;object-fit:contain}
+.footer-logo-name{font-family:var(--font-display);font-size:16px;color:var(--cream);font-weight:600}
+.footer-links{display:flex;gap:24px;list-style:none}
+.footer-links a{color:rgba(245,240,230,.5);text-decoration:none;font-size:13px;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-login{display:inline-flex;align-items:center;gap:6px;background:rgba(201,169,98,.15);border:1px solid rgba(201,169,98,.3);color:var(--gold-light);padding:8px 20px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;transition:all .3s}
+.footer-login:hover{background:var(--gold);color:var(--green-dark)}
+.footer-copy{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(245,240,230,.08);font-size:12px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+/* ── Team Section ── */
+.team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin-top:12px}
+.team-card{background:var(--cream);border-radius:16px;padding:28px 20px;text-align:center;border:1px solid rgba(13,77,58,.06);transition:all .4s ease}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(13,77,58,.1);border-color:rgba(201,169,98,.3)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-light));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;font-weight:700;color:var(--gold);border:3px solid var(--gold);overflow:hidden}
+.team-avatar img{width:100%;height:100%;object-fit:cover}
+.team-name{font-family:var(--font-display);font-size:16px;color:var(--green-dark);font-weight:600;margin-bottom:4px}
+html[dir="rtl"] .team-name{font-family:var(--font-arabic)}
+.team-role{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:2px}
+.team-dept{font-size:12px;color:var(--text-mid)}
+.team-empty{text-align:center;padding:48px 24px;color:var(--text-mid);font-size:15px}
+.team-footer{text-align:center;margin-top:40px}
+/* ── Documents Section ── */
+.documents{background:var(--green-dark);color:var(--cream);position:relative;overflow:hidden}
+.documents .pattern-bg{opacity:.05}
+.documents .section-label{color:var(--gold)}
+.documents .section-title{color:var(--cream)}
+.documents .section-desc{color:rgba(245,240,230,.7)}
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.doc-card{background:rgba(255,255,255,.06);border:1px solid rgba(201,169,98,.15);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:all .4s ease}
+.doc-card:hover{background:rgba(255,255,255,.1);border-color:rgba(201,169,98,.35);transform:translateY(-2px)}
+.doc-cat{display:inline-block;background:rgba(201,169,98,.15);color:var(--gold-light);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.doc-title{font-family:var(--font-display);font-size:16px;color:var(--cream);line-height:1.4}
+html[dir="rtl"] .doc-title{font-family:var(--font-arabic)}
+.doc-desc{font-size:13px;color:rgba(245,240,230,.6);line-height:1.6;flex:1}
+.doc-download{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--green-dark);padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;align-self:flex-start;transition:all .3s;border:none;cursor:pointer}
+.doc-download:hover{background:var(--gold-light)}
+.docs-empty{text-align:center;padding:48px 24px;color:rgba(245,240,230,.5);font-size:15px}
+/* ── Live stats loading ── */
+.stat-loading{display:inline-block;width:24px;height:4px;background:rgba(201,169,98,.3);border-radius:2px;animation:pulse 1.2s ease infinite}
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo"><img src="https://bxhcafbyjgfbbzfqpumj.supabase.co/storage/v1/object/public/assets/logo-cssed" alt="CSSED"></div>
+  <div class="loading-spinner"></div>
+  <div class="loading-text">CSSED</div>
+</div>
+
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon"><img src="https://bxhcafbyjgfbbzfqpumj.supabase.co/storage/v1/object/public/assets/logo-cssed" alt="CSSED"></div>
+      <span class="nav-logo-text">CSSED</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" data-t="nav.services"></a></li>
+      <li><a href="#about" data-t="nav.about"></a></li>
+      <li><a href="#team" data-t="nav.team"></a></li>
+      <li><a href="#projects" data-t="nav.projects"></a></li>
+      <li><a href="#contact" data-t="nav.contact"></a></li>
+      <li><div class="lang-switcher"><button class="lang-btn active" data-lang="fr">FR</button><button class="lang-btn" data-lang="ar">عر</button><button class="lang-btn" data-lang="en">EN</button></div></li>
+      <li><a id="navLoginLink" href="#" class="nav-cta" target="_blank" rel="noopener noreferrer" data-t="nav.login"></a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="pattern-bg"></div><div class="hero-glow"></div><div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge anim-fade d1"><span class="hero-badge-dot"></span><span data-t="hero.badge"></span></div>
+    <h1 class="anim-fade d2"><span data-t="hero.title1"></span><span class="gold" data-t="hero.title2"></span><br><span data-t="hero.title3"></span></h1>
+    <p class="hero-sub anim-fade d3" data-t="hero.sub"></p>
+    <div class="hero-buttons anim-fade d4">
+      <a href="#contact" class="btn-primary" data-t="hero.cta1"></a>
+      <a id="heroExtranetBtn" href="#" class="btn-secondary" target="_blank" rel="noopener noreferrer" data-t="hero.cta_extranet"></a>
+    </div>
+    <div class="hero-stats anim-fade d5">
+      <div><div class="hero-stat-num" id="statProjects"><span class="stat-loading"></span></div><div class="hero-stat-label" data-t="hero.stat1.label"></div></div>
+      <div><div class="hero-stat-num" id="statYears" data-t="hero.stat2.num"></div><div class="hero-stat-label" data-t="hero.stat2.label"></div></div>
+      <div><div class="hero-stat-num" id="statTeam"><span class="stat-loading"></span></div><div class="hero-stat-label" data-t="hero.stat3.label"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label reveal" data-t="services.label"></div>
+    <h2 class="section-title reveal" data-t="services.title"></h2>
+    <p class="section-desc reveal" data-t="services.desc"></p>
+    <div class="services-grid">
+      <div class="service-card reveal d1">
+        <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="M7 16l4-8 4 4 5-10"></path></svg></div>
+        <h3 data-t="services.s1.title"></h3><p data-t="services.s1.desc"></p><div class="service-card-line"></div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div>
+        <h3 data-t="services.s2.title"></h3><p data-t="services.s2.desc"></p><div class="service-card-line"></div>
+      </div>
+      <div class="service-card reveal d3">
+        <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg></div>
+        <h3 data-t="services.s3.title"></h3><p data-t="services.s3.desc"></p><div class="service-card-line"></div>
+      </div>
+      <div class="service-card reveal d4">
+        <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+        <h3 data-t="services.s4.title"></h3><p data-t="services.s4.desc"></p><div class="service-card-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal"><div class="pattern-bg"></div><div class="about-visual-accent"></div><div class="about-visual-text" data-t="about.visual"></div></div>
+      <div>
+        <div class="section-label reveal" data-t="about.label"></div>
+        <h2 class="section-title reveal" data-t="about.title"></h2>
+        <p class="section-desc reveal" data-t="about.desc"></p>
+        <div class="about-values">
+          <div class="about-value reveal d1">
+            <div class="about-value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+            <div><h4 data-t="about.v1.title"></h4><p data-t="about.v1.desc"></p></div>
+          </div>
+          <div class="about-value reveal d2">
+            <div class="about-value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg></div>
+            <div><h4 data-t="about.v2.title"></h4><p data-t="about.v2.desc"></p></div>
+          </div>
+          <div class="about-value reveal d3">
+            <div class="about-value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+            <div><h4 data-t="about.v3.title"></h4><p data-t="about.v3.desc"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="pattern-bg"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="section-label reveal" data-t="projects.label"></div>
+    <h2 class="section-title reveal" data-t="projects.title"></h2>
+    <p class="section-desc reveal" data-t="projects.desc"></p>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card reveal d1"><div class="project-card-tag" data-t="projects.p1.tag"></div><h3 data-t="projects.p1.title"></h3><p data-t="projects.p1.desc"></p></div>
+      <div class="project-card reveal d2"><div class="project-card-tag" data-t="projects.p2.tag"></div><h3 data-t="projects.p2.title"></h3><p data-t="projects.p2.desc"></p></div>
+      <div class="project-card reveal d3"><div class="project-card-tag" data-t="projects.p3.tag"></div><h3 data-t="projects.p3.title"></h3><p data-t="projects.p3.desc"></p></div>
+      <div class="project-card reveal d4"><div class="project-card-tag" data-t="projects.p4.tag"></div><h3 data-t="projects.p4.title"></h3><p data-t="projects.p4.desc"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Team Section (live from intranet staff_public_profiles) ── -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="section-label reveal" data-t="team.label"></div>
+    <h2 class="section-title reveal" data-t="team.title"></h2>
+    <p class="section-desc reveal" data-t="team.desc"></p>
+    <div class="team-grid" id="teamGrid">
+      <div class="team-empty" id="teamLoading" data-t="team.loading"></div>
+    </div>
+    <div class="team-footer">
+      <a id="teamExtranetLink" href="#" class="btn-primary" target="_blank" rel="noopener noreferrer" data-t="team.view_all"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Public Documents Section (live from intranet documents table) ── -->
+<section class="documents" id="documents">
+  <div class="pattern-bg"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="section-label reveal" data-t="docs.label"></div>
+    <h2 class="section-title reveal" data-t="docs.title"></h2>
+    <p class="section-desc reveal" data-t="docs.desc"></p>
+    <div class="docs-grid" id="docsGrid">
+      <div class="docs-empty" id="docsLoading" data-t="docs.loading"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label reveal" data-t="contact.label"></div>
+    <h2 class="section-title reveal" data-t="contact.title"></h2>
+    <p class="section-desc reveal" data-t="contact.desc"></p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item reveal d1">
+          <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+          <div><h4 data-t="contact.email.label"></h4><p id="emailLink"></p></div>
+        </div>
+        <div class="contact-item reveal d2">
+          <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+          <div><h4 data-t="contact.location.label"></h4><p data-t="contact.location.value"></p></div>
+        </div>
+        <div class="contact-item reveal d3">
+          <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"></path></svg></div>
+          <div><h4 data-t="contact.phone.label"></h4><p data-t="contact.phone.value"></p></div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <input type="text" id="cfName" data-tp="contact.form.name">
+        <input type="email" id="cfEmail" data-tp="contact.form.email">
+        <input type="text" id="cfSubject" data-tp="contact.form.subject">
+        <textarea id="cfMessage" data-tp="contact.form.message"></textarea>
+        <button type="button" id="cfSend" data-t="contact.form.send"></button><div id="cfBanner" class="cf-banner"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo-icon"><img src="https://bxhcafbyjgfbbzfqpumj.supabase.co/storage/v1/object/public/assets/logo-cssed" alt="CSSED"></div>
+        <span class="footer-logo-name">CSSED</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#services" data-t="nav.services"></a></li>
+        <li><a href="#about" data-t="nav.about"></a></li>
+        <li><a href="#projects" data-t="nav.projects"></a></li>
+        <li><a href="#contact" data-t="nav.contact"></a></li>
+      </ul>
+      <a id="footerLoginLink" href="#" class="footer-login" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+        <span data-t="nav.login"></span>
+      </a>
+    </div>
+    <div class="footer-copy">&copy; 2026 CSSED &mdash; Cabinet Sah&eacute;lien de Suivi-&Eacute;valuation et Data. <span data-t="footer.rights"></span></div>
+  </div>
+</footer>
+
+<script>
+var SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vTfHaOZG3_aQqosC3oYlBqvuka8qs5FktAoVnqnKn4VXFO5cQkiHghZFApMwdmpN_4Zvn5NqJLd7jwe/pub?output=csv';
+var EMAIL='hr' + '@' + 'cssed-mr.org';
+var currentLang='fr';
+var T={};
+
+// ── CONFIG ───────────────────────────────────────────────────────────────────
+// Update INTRANET_URL if you add a custom domain to your Cloudflare Pages app
+var INTRANET_URL = 'https://cssed-intranet.pages.dev';
+var SUPABASE_URL = 'https://bxhcafbyjgfbbzfqpumj.supabase.co';
+var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4aGNhZmJ5amdmYmJ6ZnFwdW1qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQzMTk0MTEsImV4cCI6MjA3OTg5NTQxMX0.JVETNErTP1YpxhmTQ21FVpJlSAi17uFCxhGuSZisy6k';
+
+// Set intranet links via JS (prevents Cloudflare from mangling them)
+document.getElementById('navLoginLink').href = INTRANET_URL + '/#/login';
+document.getElementById('heroExtranetBtn').href = INTRANET_URL + '/#/public';
+document.getElementById('teamExtranetLink').href = INTRANET_URL + '/#/public/team';
+document.getElementById('footerLoginLink').href = INTRANET_URL + '/#/login';
+
+// ── SUPABASE REST HELPER ─────────────────────────────────────────────────────
+function sbFetch(path, params) {
+  var url = SUPABASE_URL + '/rest/v1/' + path;
+  if (params) {
+    var qs = [];
+    for (var k in params) {
+      if (Object.prototype.hasOwnProperty.call(params, k)) {
+        qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+      }
+    }
+    if (qs.length) url += '?' + qs.join('&');
+  }
+  return fetch(url, {
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Accept': 'application/json'
+    }
+  }).then(function(r) { return r.json(); });
+}
+
+function sbCount(table, filter) {
+  var url = SUPABASE_URL + '/rest/v1/' + table + '?' + (filter || '') + '&select=id';
+  return fetch(url, {
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Accept': 'application/json',
+      'Prefer': 'count=exact',
+      'Range': '0-0'
+    }
+  }).then(function(r) {
+    var cr = r.headers.get('Content-Range');
+    if (cr) {
+      var parts = cr.split('/');
+      return parseInt(parts[parts.length - 1]) || 0;
+    }
+    return 0;
+  }).catch(function() { return 0; });
+}
+
+// ── TRANSLATION DEFAULTS (fallback if key not in sheet yet) ─────────────────
+var DEFAULTS = {
+  'hero.cta_extranet': { fr: 'Voir l\'Extranet', ar: 'عرض الإكسترانت', en: 'View Extranet' },
+  'nav.team':          { fr: 'Équipe', ar: 'الفريق', en: 'Team' },
+  'team.label':        { fr: 'Notre Équipe', ar: 'فريقنا', en: 'Our Team' },
+  'team.title':        { fr: 'Rencontrez notre équipe', ar: 'تعرف على فريقنا', en: 'Meet our team' },
+  'team.desc':         { fr: 'Des experts dédiés au suivi-évaluation et à la gestion de données.', ar: 'خبراء متخصصون في الرصد والتقييم وإدارة البيانات.', en: 'Dedicated experts in monitoring, evaluation and data management.' },
+  'team.loading':      { fr: 'Chargement...', ar: 'جار التحميل...', en: 'Loading...' },
+  'team.view_all':     { fr: 'Voir toute l\'équipe →', ar: 'عرض الفريق كاملاً ←', en: 'View full team →' },
+  'team.no_members':   { fr: 'Aucun membre publié pour l\'instant.', ar: 'لا يوجد أعضاء منشورون حتى الآن.', en: 'No team members published yet.' },
+  'docs.label':        { fr: 'Ressources Publiques', ar: 'الموارد العامة', en: 'Public Resources' },
+  'docs.title':        { fr: 'Documents disponibles', ar: 'الوثائق المتاحة', en: 'Available documents' },
+  'docs.desc':         { fr: 'Consultez et téléchargez nos documents publics.', ar: 'استعرض وثائقنا العامة وقم بتنزيلها.', en: 'Browse and download our public documents.' },
+  'docs.loading':      { fr: 'Chargement...', ar: 'جار التحميل...', en: 'Loading...' },
+  'docs.download':     { fr: '⬇ Télécharger', ar: '⬇ تنزيل', en: '⬇ Download' },
+  'docs.no_docs':      { fr: 'Aucun document public disponible pour l\'instant.', ar: 'لا توجد وثائق عامة متاحة حتى الآن.', en: 'No public documents available yet.' }
+};
+
+function td(key) {
+  var d = T[currentLang] || {};
+  if (d[key]) return d[key];
+  var def = DEFAULTS[key];
+  if (def) return def[currentLang] || def['fr'] || key;
+  return key;
+}
+
+function initials(name) {
+  var s = String(name || '').trim();
+  if (!s) return '?';
+  var parts = s.split(/\s+/).filter(Boolean);
+  var a = parts[0] ? parts[0][0] : '';
+  var b = parts.length > 1 ? parts[parts.length - 1][0] : '';
+  return (a + b).toUpperCase();
+}
+
+// ── LOAD LIVE STATS ──────────────────────────────────────────────────────────
+function loadLiveStats() {
+  sbCount('projects', 'status=in.(active,done,planned)').then(function(n) {
+    var el = document.getElementById('statProjects');
+    if (el) el.textContent = n > 0 ? String(n) + '+' : (T[currentLang] && T[currentLang]['hero.stat1.num']) || '—';
+  });
+  sbCount('public_team_directory', '').then(function(n) {
+    var el = document.getElementById('statTeam');
+    if (el) el.textContent = n > 0 ? String(n) : (T[currentLang] && T[currentLang]['hero.stat3.num']) || '—';
+  });
+}
+
+// ── LOAD TEAM ────────────────────────────────────────────────────────────────
+function loadTeam() {
+  var grid = document.getElementById('teamGrid');
+  if (!grid) return;
+
+  sbFetch('public_team_directory', {
+    select: 'staff_id,display_name,position_title,department_name',
+    order: 'sort_order.asc',
+    limit: 8
+  }).then(function(data) {
+    if (!Array.isArray(data) || data.length === 0) {
+      grid.innerHTML = '<div class="team-empty">' + td('team.no_members') + '</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < data.length; i++) {
+      var m = data[i];
+      var name = m.display_name || '';
+      var role = m.position_title || '';
+      var dept = m.department_name || '';
+      var ini = initials(name);
+      html += '<div class="team-card reveal d' + ((i % 4) + 1) + '">';
+      html += '<div class="team-avatar">' + ini + '</div>';
+      html += '<div class="team-name">' + name + '</div>';
+      if (role) html += '<div class="team-role">' + role + '</div>';
+      if (dept) html += '<div class="team-dept">' + dept + '</div>';
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+    revealOnScroll();
+  }).catch(function() {
+    grid.innerHTML = '<div class="team-empty">' + td('team.no_members') + '</div>';
+  });
+}
+
+// ── LOAD PUBLIC DOCUMENTS ────────────────────────────────────────────────────
+function loadDocuments() {
+  var grid = document.getElementById('docsGrid');
+  var section = document.getElementById('documents');
+  if (!grid || !section) return;
+
+  sbFetch('documents', {
+    select: 'id,title,description,category,file_path',
+    'is_deleted': 'eq.false',
+    'visibility': 'eq.extranet',
+    order: 'created_at.desc',
+    limit: 6
+  }).then(function(data) {
+    if (!Array.isArray(data) || data.length === 0) {
+      section.style.display = 'none'; // hide section if no public docs
+      return;
+    }
+    section.style.display = '';
+    var dlLabel = td('docs.download');
+    var html = '';
+    for (var i = 0; i < data.length; i++) {
+      var doc = data[i];
+      var cat = doc.category || 'general';
+      var desc = doc.description || '';
+      html += '<div class="doc-card reveal d' + ((i % 4) + 1) + '">';
+      html += '<span class="doc-cat">' + cat + '</span>';
+      html += '<div class="doc-title">' + (doc.title || '') + '</div>';
+      if (desc) html += '<div class="doc-desc">' + desc + '</div>';
+      // Download button links to intranet extranet documents page
+      html += '<a href="' + INTRANET_URL + '/#/public/documents" class="doc-download" target="_blank" rel="noopener noreferrer">' + dlLabel + '</a>';
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+    revealOnScroll();
+  }).catch(function() {
+    section.style.display = 'none';
+  });
+}
+
+// ── APPLY DEFAULTS TO NEW KEYS ───────────────────────────────────────────────
+function applyDefaults(lang) {
+  for (var key in DEFAULTS) {
+    if (!Object.prototype.hasOwnProperty.call(DEFAULTS, key)) continue;
+    var els = document.querySelectorAll('[data-t="' + key + '"]');
+    var val = DEFAULTS[key][lang] || DEFAULTS[key]['fr'] || '';
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].textContent || els[i].textContent === key) {
+        els[i].textContent = val;
+      }
+    }
+  }
+}
+
+// Build email link via JS to prevent Cloudflare email obfuscation
+var emailEl=document.getElementById('emailLink');
+var emailA=document.createElement('a');
+emailA.href='mailto:'+EMAIL;
+emailA.textContent=EMAIL;
+emailEl.appendChild(emailA);
+
+function parseCSV(text){
+  var rows=[],row=[],field='',inQ=false;
+  for(var i=0;i<text.length;i++){
+    var c=text[i],n=text[i+1];
+    if(inQ){if(c==='"'&&n==='"'){field+='"';i++}else if(c==='"'){inQ=false}else{field+=c}}
+    else{if(c==='"'){inQ=true}else if(c===','){row.push(field);field=''}else if(c==='\n'||(c==='\r'&&n==='\n')){row.push(field);field='';if(row.length>1)rows.push(row);row=[];if(c==='\r')i++}else if(c==='\r'){row.push(field);field='';if(row.length>1)rows.push(row);row=[]}else{field+=c}}
+  }
+  if(field||row.length>0){row.push(field);if(row.length>1)rows.push(row)}
+  return rows;
+}
+
+function loadTranslations(cb){
+  fetch(SHEET_URL).then(function(r){return r.text()}).then(function(csv){
+    var rows=parseCSV(csv);
+    if(rows.length<2){cb(false);return}
+    var h=rows[0],ki=-1,fi=-1,ai=-1,ei=-1;
+    for(var j=0;j<h.length;j++){var v=h[j].trim().toLowerCase();if(v==='key')ki=j;if(v==='fr')fi=j;if(v==='ar')ai=j;if(v==='en')ei=j}
+    if(ki===-1){cb(false);return}
+    T={fr:{},ar:{},en:{}};
+    for(var i=1;i<rows.length;i++){var r=rows[i],k=(r[ki]||'').trim();if(!k)continue;if(fi>=0&&r[fi])T.fr[k]=r[fi];if(ai>=0&&r[ai])T.ar[k]=r[ai];if(ei>=0&&r[ei])T.en[k]=r[ei]}
+    cb(true);
+  }).catch(function(e){console.error('Load error:',e);cb(false)});
+}
+
+function applyLang(lang){
+  currentLang=lang;
+  var d=T[lang]||{};
+  document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  document.documentElement.setAttribute('lang',lang);
+  var els=document.querySelectorAll('[data-t]');
+  for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-t');if(d[k])els[i].textContent=d[k]}
+  var phs=document.querySelectorAll('[data-tp]');
+  for(var j=0;j<phs.length;j++){var pk=phs[j].getAttribute('data-tp');if(d[pk])phs[j].setAttribute('placeholder',d[pk])}
+  var btns=document.querySelectorAll('.lang-btn');
+  for(var b=0;b<btns.length;b++){if(btns[b].getAttribute('data-lang')===lang)btns[b].classList.add('active');else btns[b].classList.remove('active')}
+}
+
+loadTranslations(function(ok){
+  if(ok)applyLang('fr');
+  applyDefaults('fr');
+  loadLiveStats();
+  loadTeam();
+  loadDocuments();
+  var ls=document.getElementById('loadingScreen');
+  ls.classList.add('hide');
+  setTimeout(function(){ls.style.display='none'},500);
+});
+
+var lbs=document.querySelectorAll('.lang-btn');
+for(var i=0;i<lbs.length;i++){lbs[i].addEventListener('click',function(){var l=this.getAttribute('data-lang');applyLang(l);applyDefaults(l);})}
+
+window.addEventListener('scroll',function(){var n=document.getElementById('mainNav');if(window.scrollY>50)n.classList.add('scrolled');else n.classList.remove('scrolled')});
+
+document.getElementById('menuToggle').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open')});
+
+var anchors=document.querySelectorAll('a[href^="#"]');
+for(var a=0;a<anchors.length;a++){anchors[a].addEventListener('click',function(e){var h=this.getAttribute('href');if(h.length>1){var t=document.querySelector(h);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});document.getElementById('navLinks').classList.remove('open')}}})}
+
+function revealOnScroll(){var els=document.querySelectorAll('.reveal');for(var i=0;i<els.length;i++){if(els[i].getBoundingClientRect().top<window.innerHeight-80)els[i].classList.add('visible')}}
+window.addEventListener('scroll',revealOnScroll);
+window.addEventListener('load',revealOnScroll);
+
+// ── EmailJS ──────────────────────────────────────────────────────────────────
+var EMAILJS_PUBLIC_KEY  = 'lQrYEchzXOaernLWl';   // ← paste your EmailJS public key
+var EMAILJS_SERVICE_ID  = 'service_90949gr';   // ← paste your EmailJS service ID
+var EMAILJS_TEMPLATE_ID = 'template_9l4ty0l';  // ← paste your EmailJS template ID
+
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+document.getElementById('cfSend').addEventListener('click', function() {
+  var btn     = document.getElementById('cfSend');
+  var banner  = document.getElementById('cfBanner');
+  var name    = document.getElementById('cfName').value.trim();
+  var email   = document.getElementById('cfEmail').value.trim();
+  var subject = document.getElementById('cfSubject').value.trim();
+  var message = document.getElementById('cfMessage').value.trim();
+  var d       = T[currentLang] || {};
+
+  // Reset banner
+  banner.className = 'cf-banner';
+  banner.innerHTML = '';
+
+  // Validation
+  if (!name || !email || !message) {
+    banner.className = 'cf-banner error';
+    banner.innerHTML = '<div class="cf-banner-title">'
+      + (d['contact.form.alert.title'] || 'Champs manquants') + '</div>'
+      + (d['contact.form.alert'] || 'Veuillez remplir tous les champs obligatoires (nom, email, message).');
+    return;
+  }
+
+  // Loading state
+  btn.disabled = true;
+  btn.innerHTML = '<span class="btn-spinner"></span>'
+    + (d['contact.form.sending'] || 'Envoi en cours...');
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    from_name:  name,
+    from_email: email,
+    subject:    subject || 'Contact CSSED',
+    message:    message,
+    reply_to:   email
+  })
+  .then(function() {
+    btn.disabled = false;
+    btn.textContent = d['contact.form.send'] || 'Envoyer';
+    banner.className = 'cf-banner success';
+    banner.innerHTML = '<div class="cf-banner-title">'
+      + (d['contact.form.success.title'] || 'Message envoyé') + '</div>'
+      + (d['contact.form.success'] || 'Votre message a bien été reçu. Notre équipe vous répondra dans les plus brefs délais.');
+    document.getElementById('cfName').value    = '';
+    document.getElementById('cfEmail').value   = '';
+    document.getElementById('cfSubject').value = '';
+    document.getElementById('cfMessage').value = '';
+    setTimeout(function() { banner.className = 'cf-banner'; banner.innerHTML = ''; }, 8000);
+  })
+  .catch(function(err) {
+    btn.disabled = false;
+    btn.textContent = d['contact.form.send'] || 'Envoyer';
+    banner.className = 'cf-banner error';
+    banner.innerHTML = '<div class="cf-banner-title">'
+      + (d['contact.form.error.title'] || 'Erreur d\'envoi') + '</div>'
+      + (d['contact.form.error'] || 'Une erreur est survenue. Veuillez réessayer ou nous contacter directement par email.');
+    console.error('EmailJS error:', err);
+  });
+});
+</script>
+</body>
+</html>
